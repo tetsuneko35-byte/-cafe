@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+
+<html lang="ja">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+
+    <title>カフェイン門限タイマー | 質の良い睡眠のために</title>
+
+    <meta name="description" content="就寝時間から逆算して、カフェインを摂取して良い残り時間をカウントダウン。最高の睡眠を手に入れましょう。">
+
+    <meta property="og:title" content="カフェイン門限タイマー">
+
+    <meta property="og:description" content="コーヒー好き必見！あなたの「最後の1杯」の時間を教えます。">
+
+    <meta property="og:type" content="website">
+
+    <meta property="og:url" content="https://あなたのユーザー名.github.io/リポジトリ名/">
+
+    <meta property="og:image" content="ogp-image.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+
+    <style>
+
+        :root {
+
+            --primary-color: #6F4E37;
+
+            --accent-color: #D2691E;
+
+            --bg-color: #FDF5E6;
+
+            --text-color: #333;
+
+        }
+
+        body {
+
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+
+            background-color: var(--bg-color);
+
+            color: var(--text-color);
+
+            line-height: 1.6;
+
+            margin: 0;
+
+            padding: 20px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            min-height: 100vh;
+
+        }
+
+        .container {
+
+            max-width: 500px;
+
+            width: 100%;
+
+            background: white;
+
+            padding: 40px 20px;
+
+            border-radius: 20px;
+
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+
+            text-align: center;
+
+            margin-top: 20px;
+
+        }
+
+        h1 { color: var(--primary-color); font-size: 1.6rem; margin-bottom: 10px; }
+
+        .timer-display {
+
+            font-size: 3rem;
+
+            font-weight: bold;
+
+            margin: 25px 0;
+
+            padding: 30px 10px;
+
+            background: #fff5eb;
+
+            border-radius: 15px;
+
+            color: var(--accent-color);
+
+            border: 2px dashed var(--accent-color);
+
+        }
+
+        .input-group { margin: 25px 0; }
+
+        label { display: block; margin-bottom: 12px; font-weight: bold; font-size: 1.1rem; }
+
+        input[type="time"] {
+
+            padding: 12px 20px;
+
+            font-size: 1.4rem;
+
+            border: 2px solid var(--primary-color);
+
+            border-radius: 10px;
+
+            color: var(--primary-color);
+
+            outline: none;
+
+        }
+
+        .info-text { font-size: 0.95rem; color: #555; margin-top: 15px; min-height: 1.5em; }
+
+        
+
+        .ad-space { 
+
+            margin: 40px 0; 
+
+            padding: 20px;
+
+            background: #fafafa;
+
+            border-radius: 10px;
+
+        }
+
+        .ad-label { font-size: 11px; color: #aaa; margin-bottom: 10px; letter-spacing: 1px; }
+
+        footer { 
+
+            margin-top: auto; 
+
+            padding: 40px 20px;
+
+            font-size: 0.85rem; 
+
+            color: #777; 
+
+            width: 100%; 
+
+            max-width: 600px; 
+
+        }
+
+        .policy-section { 
+
+            background: rgba(0,0,0,0.03); 
+
+            padding: 20px; 
+
+            border-radius: 10px; 
+
+            margin-top: 30px;
+
+        }
+
+        .policy-section h3 { font-size: 1rem; margin-top: 0; color: #555; }
+
+        
+
+        /* SNSシェアボタン風デザイン（リンク） */
+
+        .share-text { margin-top: 20px; font-weight: bold; color: var(--primary-color); text-decoration: none; display: inline-block; border-bottom: 1px solid; }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>☕️ カフェイン門限タイマー</h1>
+
+    <p style="font-size: 0.9rem;">睡眠の質を高めるための、最後の一杯の目安。</p>
+
+    <div class="input-group">
+
+        <label for="bedtime">何時に寝ますか？</label>
+
+        <input type="time" id="bedtime" value="23:00" onchange="updateTimer()">
+
+    </div>
+
+    <div class="timer-display" id="countdown">
+
+        残り --:--
+
+    </div>
+
+    <div class="info-text" id="curfew-info"></div>
+
+    <div class="ad-space">
+
+        <div class="ad-label">SPONSORED</div>
+
+        <a href="https://px.a8.net/svt/ejp?a8mat=45FY5Z+44UE0I+25KS+6EU6P" rel="nofollow">
+
+        <img border="0" width="300" height="250" alt="" src="https://www29.a8.net/svt/bgt?aid=251006903250&wid=001&eno=01&mid=s00000010054001077000&mc=1"></a>
+
+        <img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=45FY5Z+44UE0I+25KS+6EU6P" alt="">
+
+    </div>
+
+    
+
+    <a href="#" class="share-text" onclick="shareOnTwitter()">結果をツイートする</a>
+
+</div>
+
+<footer>
+
+    <div class="policy-section">
+
+        <h3>プライバシーポリシー</h3>
+
+        <p>当サイトは、ユーザーが入力した就寝時間情報をサーバーに保存または収集することはありません。すべての計算はユーザーのブラウザ上で行われます。</p>
+
+        <p>広告配信について：当サイトでは第三者配信の広告サービス（A8.net）を利用しています。広告表示のためにクッキー（Cookie）を使用することがありますが、これに個人を特定する情報は含まれません。</p>
+
+    </div>
+
+    <p style="text-align:center; margin-top:30px;">&copy; 2024 カフェイン門限タイマー</p>
+
+</footer>
+
+<script>
+
+    function updateTimer() {
+
+        const bedtimeInput = document.getElementById('bedtime').value;
+
+        const countdownElement = document.getElementById('countdown');
+
+        const infoElement = document.getElementById('curfew-info');
+
+        
+
+        if (!bedtimeInput) return;
+
+        const now = new Date();
+
+        const [hours, minutes] = bedtimeInput.split(':').map(Number);
+
+        
+
+        // カフェイン門限：就寝の8時間前
+
+        let curfew = new Date();
+
+        curfew.setHours(hours - 8, minutes, 0, 0);
+
+        // 日を跨ぐ計算の補正
+
+        if (curfew < new Date(now.getTime() - 12 * 60 * 60 * 1000)) {
+
+            curfew.setDate(curfew.getDate() + 1);
+
+        } else if (curfew > new Date(now.getTime() + 12 * 60 * 60 * 1000)) {
+
+             curfew.setDate(curfew.getDate() - 1);
+
+        }
+
+        const diff = curfew - now;
+
+        if (diff > 0) {
+
+            const h = Math.floor(diff / 1000 / 60 / 60);
+
+            const m = Math.floor((diff / 1000 / 60) % 60);
+
+            countdownElement.innerText = `残り ${h}時間 ${m}分`;
+
+            countdownElement.style.color = "var(--accent-color)";
+
+            countdownElement.style.borderColor = "var(--accent-color)";
+
+            infoElement.innerHTML = `今日の門限は <strong>${curfew.getHours()}:${curfew.getMinutes().toString().padStart(2, '0')}</strong> です。`;
+
+        } else {
+
+            countdownElement.innerText = "門限終了";
+
+            countdownElement.style.color = "#d9534f";
+
+            countdownElement.style.borderColor = "#d9534f";
+
+            infoElement.innerText = "これ以降のカフェインは睡眠を妨げる可能性があります。";
+
+        }
+
+    }
+
+    function shareOnTwitter() {
+
+        const text = encodeURIComponent(`私の今日のカフェイン門限は残り${document.getElementById('countdown').innerText}でした！☕️\n「カフェイン門限タイマー」で質の良い睡眠を。`);
+
+        const url = encodeURIComponent(window.location.href);
+
+        window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, '_blank');
+
+    }
+
+    updateTimer();
+
+    setInterval(updateTimer, 30000);
+
+</script>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>
